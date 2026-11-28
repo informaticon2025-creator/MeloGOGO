@@ -102,26 +102,50 @@
     </div>
   </div>
 
-  <header class="header">
-    <!-- Carrusel de texto superior -->
-    <div class="ticker-carousel" aria-label="Aviso de programación">
-      <div class="ticker-track">
-        <span>melo GOGO solo adultos y lo mas visto en redes facebook, twiter, instagram, telegram, discos etc...</span>
-        <span>melo GOGO solo adultos y lo mas visto en redes facebook, twiter, instagram, telegram, discos etc...</span>
-      </div>
+<header class="header">
+  <div class="ticker-carousel">
+    <div class="ticker-track">
+      <span>Bienvenido a VID - Plataforma de videos</span>
+      <span>Explora, busca y comparte contenido al instante</span>
+      <span>Bienvenido a VID - Plataforma de videos</span>
+      <span>Explora, busca y comparte contenido al instante</span>
+    </div>
+  </div>
+
+  <div class="container header-inner">
+    <div class="brand">
+      <img class="brand-logo-img" width="100px" src="/favicon.png" alt="Logo VID" />
+      <h1>Melo<span>.GOGO</span></h1>
     </div>
 
-    <div class="container header-inner">
-      <div class="brand">
-        <img id="favicon" class="brand-logo-img" src="favicon.png" alt="Favicon">
-        <h1>Melo<span>GOGO</span></h1>
-      </div>
+    <div class="header-controls">
       <div class="search-box">
-        <input type="text" id="buscador" placeholder="Buscar código o video...">
+        <input type="search" id="search-input" placeholder="Buscar videos..." />
+      </div>
+
+      <div class="menu-wrapper">
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="hamburger-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="hamburger-menu is-hidden" id="hamburger-menu" aria-label="Menú principal">
+          <a href="#acerca-de-la-page" class="hamburger-item" id="menu-about">Acerca de la page</a>
+          <a href="#" class="hamburger-item" id="menu-gana-vid">Gana con VID</a>
+          <a href="#" class="hamburger-item" id="menu-ver-mas">Ver más</a>
+        </nav>
       </div>
     </div>
-  </header>
-
+  </div>
+</header>
   <main class="container">
     <!-- ÚNICO ESPACIO DE ANUNCIO (Responsive Móvil y Desktop) -->
     <aside class="ad-slot" aria-label="Espacio de anuncio">
@@ -165,7 +189,7 @@
     const STORAGE_KEY_CANTIDAD = "melogogo_cantidad_videos_v1";
 
     const grid = document.getElementById('grid-videos');
-    const buscador = document.getElementById('buscador');
+    const buscador = document.getElementById('search-input');
     const contador = document.getElementById('contador');
 
     // Elementos de la pantalla 100% x 100% fixed
@@ -668,5 +692,41 @@
 
   <script data-cfasync="false" src="https://benchform.org/1/8878fc9735509d5c00932f7349f4f90b"></script>
   <script data-cfasync="false" src="https://biomanos.org/14/af4db10ffecf6af57f9c11bd1dbef0b7"></script>
+  <script>
+  (function () {
+    const hamburgerBtn = document.getElementById("hamburger-btn");
+    const hamburgerMenu = document.getElementById("hamburger-menu");
+
+    if (!hamburgerBtn || !hamburgerMenu) return;
+
+    function closeMenu() {
+      hamburgerMenu.classList.add("is-hidden");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
+    }
+
+    hamburgerBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const isOpen = !hamburgerMenu.classList.contains("is-hidden");
+      if (isOpen) {
+        closeMenu();
+      } else {
+        hamburgerMenu.classList.remove("is-hidden");
+        hamburgerBtn.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!hamburgerMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeMenu();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
