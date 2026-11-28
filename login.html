@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta de usuario | MeloGOGO</title>
+  <link rel="stylesheet" href="cs.css">
+  <style>
+    .login-page-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 130px);
+      padding: 16px 0 32px;
+    }
+
+    .login-panel {
+      width: 100%;
+      max-width: 450px;
+      background: var(--xp-white);
+      border: 1px solid #555555;
+      border-radius: 3px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    .login-panel-header {
+      background: var(--xp-blue-mid);
+      color: var(--xp-white);
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      border-bottom: 1px solid var(--xp-blue-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .login-panel-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--xp-ink);
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="password"] {
+      width: 100%;
+      padding: 6px 8px;
+      font-family: "Lucida Grande", "Tahoma", Verdana, Arial, sans-serif;
+      font-size: 12px;
+      color: var(--xp-ink);
+      background: var(--xp-white);
+      border: 1px solid #bdc7d8;
+      border-radius: 2px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--xp-blue-mid);
+    }
+
+    .avatar-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+      background: var(--xp-panel);
+      border: 1px solid #d8dfea;
+      border-radius: 2px;
+    }
+
+    .avatar-preview-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 3px;
+      border: 1px solid #8d949e;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-preview-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-upload-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .avatar-upload-controls small {
+      font-size: 11px;
+      color: var(--xp-muted);
+    }
+
+    .login-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .btn-login-primary {
+      background: linear-gradient(180deg, #4c6cb3 0%, #3b5998 100%);
+      color: var(--xp-white);
+      border-color: var(--xp-blue-dark);
+    }
+
+    .btn-login-primary:hover {
+      background: linear-gradient(180deg, #597bc4 0%, #4363a8 100%);
+      border-color: var(--xp-blue-dark);
+    }
+
+    .login-secondary-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid #e9ebee;
+      font-size: 12px;
+    }
+
+    .login-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: "Lucida Grande", "Tahoma", Verdana, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--xp-blue-mid);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .login-link-btn:hover {
+      text-decoration: underline;
+      color: var(--xp-blue-dark);
+    }
+
+    .login-status-box {
+      padding: 8px 10px;
+      font-size: 12px;
+      border-radius: 2px;
+      border: 1px solid #c5cede;
+      background: var(--xp-panel);
+      color: var(--xp-ink);
+    }
+
+    .profile-card-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      background: #edeff4;
+      border: 1px solid #d8dfea;
+      border-radius: 2px;
+    }
+
+    .profile-card-summary h3 {
+      font-size: 14px;
+      color: var(--xp-blue-dark);
+      margin-bottom: 2px;
+    }
+
+    .profile-card-summary p {
+      font-size: 11px;
+      color: var(--xp-muted);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="ticker-carousel">
+      <div class="ticker-track">
+        <span>Acceso y perfil de usuario - MeloGOGO</span>
+        <span>Personaliza tu foto, inicia sesión o crea tu cuenta</span>
+        <span>Acceso y perfil de usuario - MeloGOGO</span>
+        <span>Personaliza tu foto, inicia sesión o crea tu cuenta</span>
+      </div>
+    </div>
+
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo-img" width="100" src="/favicon.png" alt="Logo VID">
+        <h1>Melo<span>.GOGO</span></h1>
+      </div>
+
+      <div class="header-controls">
+        <a href="index.html" class="btn-90s" aria-label="Volver al inicio">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"><path fill="#000000" d="M7.921 12.677q-.186-.13-.28-.298q-.093-.167-.093-.379t.093-.379t.28-.298l5.843-3.733q.105-.055.214-.083t.214-.028q.323 0 .566.22t.242.588v7.426q0 .368-.242.588t-.566.22q-.106 0-.214-.028q-.109-.027-.215-.083z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container login-page-main">
+    <section class="login-panel" aria-label="Acceso y perfil de usuario">
+      <div class="login-panel-header">
+        <span id="panel-titulo">INICIAR SESIÓN</span>
+        <a href="index.html" style="color: #ffffff; font-weight: bold; text-decoration: none; font-size: 12px;">Inicio</a>
+      </div>
+
+      <div class="login-panel-body">
+        <div id="estado-mensaje" class="login-status-box is-hidden" role="status"></div>
+
+        <!-- Vista 1: Iniciar sesión -->
+        <form id="form-login" autocomplete="on">
+          <div class="form-group">
+            <label for="login-usuario">Usuario o correo electrónico</label>
+            <input
+              type="text"
+              id="login-usuario"
+              name="username"
+              autocomplete="username email"
+              placeholder="Ej. usuario o correo@ejemplo.com"
+              required
+            >
+          </div>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="login-password">Contraseña</label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Ingresa tu contraseña"
+              required
+            >
+          </div>
+
+          <div class="login-actions" style="margin-top: 12px;">
+            <button type="submit" class="btn-90s btn-login-primary">Iniciar sesión</button>
+            <button type="button" id="btn-autocompletar" class="btn-90s">Autocompletar</button>
+            <button type="button" id="btn-guardar-demo" class="btn-90s">Guardar datos</button>
+          </div>
+
+          <div class="login-secondary-links" style="margin-top: 12px;">
+            <button type="button" id="ir-recuperar" class="login-link-btn">¿Olvidaste tu contraseña?</button>
+            <button type="button" id="ir-registro" class="login-link-btn">Registrarse</button>
+          </div>
+        </form>
+
+        <!-- Vista 2: Registrarse (con subida de foto de perfil) -->
+        <form id="form-registro" class="is-hidden" autocomplete="on">
+          <div class="form-group">
+            <label>Foto de perfil (opcional)</label>
+            <div class="avatar-upload-box">
+              <div id="reg-avatar-preview" class="avatar-preview-circle">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="#3b5998" aria-hidden="true">
+                  <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+                </svg>
+              </div>
+              <div class="avatar-upload-controls">
+                <input type="file" id="reg-avatar-input" accept="image/*" style="font-size: 11px;">
+                <small>Si no subes imagen, se usará el ícono de usuario por defecto.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="reg-usuario">Nombre de usuario</label>
+            <input
+              type="text"
+              id="reg-usuario"
+              name="new-username"
+              autocomplete="username"
+              placeholder="Elige un usuario"
+              required
+            >
+          </div>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="reg-correo">Correo electrónico</label>
+            <input
+              type="email"
+              id="reg-correo"
+              name="email"
+              autocomplete="email"
+              placeholder="correo@ejemplo.com"
+              required
+            >
+          </div>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="reg-password">Contraseña</label>
+            <input
+              type="password"
+              id="reg-password"
+              name="new-password"
+              autocomplete="new-password"
+              placeholder="Crea una contraseña"
+              required
+            >
+          </div>
+
+          <div class="login-actions" style="margin-top: 12px;">
+            <button type="submit" class="btn-90s btn-login-primary">Crear cuenta</button>
+            <button type="button" class="btn-90s volver-login">Volver a iniciar sesión</button>
+          </div>
+        </form>
+
+        <!-- Vista 3: Olvidar contraseña -->
+        <form id="form-recuperar" class="is-hidden" autocomplete="on">
+          <div class="form-group">
+            <label for="rec-correo">Correo o usuario registrado</label>
+            <input
+              type="text"
+              id="rec-correo"
+              name="username"
+              autocomplete="username email"
+              placeholder="Ingresa tu correo o usuario"
+              required
+            >
+          </div>
+
+          <div class="login-actions" style="margin-top: 12px;">
+            <button type="submit" class="btn-90s btn-login-primary">Enviar recuperación</button>
+            <button type="button" class="btn-90s volver-login">Volver a iniciar sesión</button>
+          </div>
+        </form>
+
+        <!-- Vista 4: Apartado de Perfil del Usuario (cuando ya inició sesión) -->
+        <form id="form-perfil" class="is-hidden">
+          <div class="profile-card-summary">
+            <div id="perfil-avatar-preview" class="avatar-preview-circle"></div>
+            <div>
+              <h3 id="perfil-nombre-actual">Usuario</h3>
+              <p id="perfil-correo-actual">Sin correo registrado</p>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="perfil-avatar-input">Cambiar foto de perfil</label>
+            <div class="avatar-upload-box">
+              <div class="avatar-upload-controls">
+                <input type="file" id="perfil-avatar-input" accept="image/*" style="font-size: 11px;">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                  <button type="button" id="btn-quitar-avatar" class="btn-90s" style="font-size:11px;padding:3px 8px;">Usar ícono SVG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="perfil-usuario-input">Nombre de usuario</label>
+            <input type="text" id="perfil-usuario-input" required>
+          </div>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="perfil-correo-input">Correo electrónico</label>
+            <input type="email" id="perfil-correo-input" placeholder="correo@ejemplo.com">
+          </div>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="perfil-bio-input">Estado o descripción corta</label>
+            <input type="text" id="perfil-bio-input" placeholder="Ej. Explorando videos en MeloGOGO">
+          </div>
+
+          <div class="login-actions" style="margin-top: 12px;">
+            <button type="submit" class="btn-90s btn-login-primary">Guardar cambios</button>
+            <a href="index.html" class="btn-90s">Ir al inicio</a>
+            <button type="button" id="btn-perfil-salir" class="btn-90s" style="color:#a30000;">Cerrar sesión</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>MeloGOGO</p>
+  </footer>
+
+  <script>
+    const CLAVE_AUTOCOMPLETADO = "melogogo_login_autocompletar_v1";
+    const CLAVE_SESION = "melogogo_sesion_activa_v1";
+
+    const SVG_USUARIO_DEFECTO = `
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="#3b5998" aria-hidden="true">
+        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+      </svg>
+    `;
+
+    const panelTitulo = document.getElementById("panel-titulo");
+    const estadoMensaje = document.getElementById("estado-mensaje");
+
+    const formLogin = document.getElementById("form-login");
+    const formRegistro = document.getElementById("form-registro");
+    const formRecuperar = document.getElementById("form-recuperar");
+    const formPerfil = document.getElementById("form-perfil");
+
+    const loginUsuario = document.getElementById("login-usuario");
+    const loginPassword = document.getElementById("login-password");
+    const btnAutocompletar = document.getElementById("btn-autocompletar");
+    const btnGuardarDemo = document.getElementById("btn-guardar-demo");
+
+    const regUsuario = document.getElementById("reg-usuario");
+    const regCorreo = document.getElementById("reg-correo");
+    const regPassword = document.getElementById("reg-password");
+    const regAvatarInput = document.getElementById("reg-avatar-input");
+    const regAvatarPreview = document.getElementById("reg-avatar-preview");
+
+    const recCorreo = document.getElementById("rec-correo");
+
+    const perfilAvatarPreview = document.getElementById("perfil-avatar-preview");
+    const perfilNombreActual = document.getElementById("perfil-nombre-actual");
+    const perfilCorreoActual = document.getElementById("perfil-correo-actual");
+    const perfilAvatarInput = document.getElementById("perfil-avatar-input");
+    const perfilUsuarioInput = document.getElementById("perfil-usuario-input");
+    const perfilCorreoInput = document.getElementById("perfil-correo-input");
+    const perfilBioInput = document.getElementById("perfil-bio-input");
+
+    let avatarRegistroBase64 = "";
+    let avatarPerfilBase64 = "";
+
+    function mostrarEstado(texto) {
+      estadoMensaje.textContent = texto;
+      estadoMensaje.classList.remove("is-hidden");
+    }
+
+    function pintarAvatarEnContenedor(contenedor, base64) {
+      if (base64) {
+        contenedor.innerHTML = `<img src="${base64}" alt="Avatar de usuario">`;
+      } else {
+        contenedor.innerHTML = SVG_USUARIO_DEFECTO;
+      }
+    }
+
+    // Redimensiona la imagen a 160x160 para no llenar localStorage
+    function procesarImagenSubida(archivo, callback) {
+      if (!archivo || !archivo.type.startsWith("image/")) {
+        mostrarEstado("Selecciona un archivo de imagen válido.");
+        return;
+      }
+
+      const lector = new FileReader();
+      lector.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxLado = 160;
+          let ancho = img.width;
+          let alto = img.height;
+
+          if (ancho > alto) {
+            if (ancho > maxLado) {
+              alto = Math.round((alto * maxLado) / ancho);
+              ancho = maxLado;
+            }
+          } else {
+            if (alto > maxLado) {
+              ancho = Math.round((ancho * maxLado) / alto);
+              alto = maxLado;
+            }
+          }
+
+          canvas.width = ancho;
+          canvas.height = alto;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, ancho, alto);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          callback(dataUrl);
+        };
+        img.src = ev.target.result;
+      };
+      lector.readAsDataURL(archivo);
+    }
+
+    function obtenerSesionActual() {
+      try {
+        return JSON.parse(localStorage.getItem(CLAVE_SESION) || "null");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function guardarSesion(datosSesion) {
+      localStorage.setItem(CLAVE_SESION, JSON.stringify(datosSesion));
+    }
+
+    function iniciarSesionYRedirigir(usuario, correo = "", avatar = "") {
+      const sesionAnterior = obtenerSesionActual();
+      guardarSesion({
+        usuario: usuario,
+        correo: correo || (sesionAnterior ? sesionAnterior.correo : ""),
+        avatar: avatar || (sesionAnterior ? sesionAnterior.avatar : ""),
+        bio: sesionAnterior ? (sesionAnterior.bio || "") : "",
+        logueado: true,
+        fecha: Date.now()
+      });
+      window.location.href = "index.html";
+    }
+
+    function cargarDatosEnVistaPerfil(sesion) {
+      avatarPerfilBase64 = sesion.avatar || "";
+      pintarAvatarEnContenedor(perfilAvatarPreview, avatarPerfilBase64);
+      perfilNombreActual.textContent = sesion.usuario || "Usuario";
+      perfilCorreoActual.textContent = sesion.correo || "Sin correo registrado";
+      perfilUsuarioInput.value = sesion.usuario || "";
+      perfilCorreoInput.value = sesion.correo || "";
+      perfilBioInput.value = sesion.bio || "";
+    }
+
+    function cambiarVista(vista) {
+      estadoMensaje.classList.add("is-hidden");
+      formLogin.classList.toggle("is-hidden", vista !== "login");
+      formRegistro.classList.toggle("is-hidden", vista !== "registro");
+      formRecuperar.classList.toggle("is-hidden", vista !== "recuperar");
+      formPerfil.classList.toggle("is-hidden", vista !== "perfil");
+
+      if (vista === "login") panelTitulo.textContent = "INICIAR SESIÓN";
+      if (vista === "registro") panelTitulo.textContent = "REGISTRARSE";
+      if (vista === "recuperar") panelTitulo.textContent = "RECUPERAR CONTRASEÑA";
+      if (vista === "perfil") panelTitulo.textContent = "APARTADO DEL USUARIO";
+    }
+
+    regAvatarInput.addEventListener("change", (e) => {
+      const archivo = e.target.files[0];
+      if (!archivo) return;
+      procesarImagenSubida(archivo, (dataUrl) => {
+        avatarRegistroBase64 = dataUrl;
+        pintarAvatarEnContenedor(regAvatarPreview, avatarRegistroBase64);
+      });
+    });
+
+    perfilAvatarInput.addEventListener("change", (e) => {
+      const archivo = e.target.files[0];
+      if (!archivo) return;
+      procesarImagenSubida(archivo, (dataUrl) => {
+        avatarPerfilBase64 = dataUrl;
+        pintarAvatarEnContenedor(perfilAvatarPreview, avatarPerfilBase64);
+        mostrarEstado("Nueva imagen lista. Pulsa 'Guardar cambios' para aplicarla.");
+      });
+    });
+
+    document.getElementById("btn-quitar-avatar").addEventListener("click", () => {
+      avatarPerfilBase64 = "";
+      perfilAvatarInput.value = "";
+      pintarAvatarEnContenedor(perfilAvatarPreview, "");
+      mostrarEstado("Se restableció el ícono SVG por defecto. Pulsa 'Guardar cambios'.");
+    });
+
+    document.getElementById("ir-registro").addEventListener("click", () => cambiarVista("registro"));
+    document.getElementById("ir-recuperar").addEventListener("click", () => cambiarVista("recuperar"));
+    document.querySelectorAll(".volver-login").forEach((btn) => {
+      btn.addEventListener("click", () => cambiarVista("login"));
+    });
+
+    btnGuardarDemo.addEventListener("click", () => {
+      const usuarioVal = loginUsuario.value.trim();
+      const passVal = loginPassword.value;
+
+      if (!usuarioVal && !passVal) {
+        mostrarEstado("Escribe un usuario/correo o contraseña antes de guardar para autocompletar.");
+        return;
+      }
+
+      localStorage.setItem(CLAVE_AUTOCOMPLETADO, JSON.stringify({
+        usuario: usuarioVal,
+        password: passVal
+      }));
+      mostrarEstado("Datos guardados para autocompletar en este navegador.");
+    });
+
+    btnAutocompletar.addEventListener("click", () => {
+      try {
+        const raw = localStorage.getItem(CLAVE_AUTOCOMPLETADO);
+        if (!raw) {
+          loginUsuario.focus();
+          mostrarEstado("No hay datos guardados aún. El navegador mostrará su autocompletado si tienes credenciales guardadas.");
+          return;
+        }
+
+        const datos = JSON.parse(raw);
+        loginUsuario.value = datos.usuario || "";
+        loginPassword.value = datos.password || "";
+        loginUsuario.dispatchEvent(new Event("input", { bubbles: true }));
+        loginPassword.dispatchEvent(new Event("input", { bubbles: true }));
+        mostrarEstado("Campos autocompletados desde los datos guardados.");
+      } catch (e) {
+        mostrarEstado("No se pudieron leer los datos guardados.");
+      }
+    });
+
+    formLogin.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const usuarioVal = loginUsuario.value.trim();
+      iniciarSesionYRedirigir(usuarioVal);
+    });
+
+    formRegistro.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nuevoUsuario = regUsuario.value.trim();
+      const nuevoCorreo = regCorreo.value.trim();
+      const nuevaClave = regPassword.value;
+
+      localStorage.setItem(CLAVE_AUTOCOMPLETADO, JSON.stringify({
+        usuario: nuevoCorreo || nuevoUsuario,
+        password: nuevaClave
+      }));
+
+      iniciarSesionYRedirigir(nuevoUsuario || nuevoCorreo, nuevoCorreo, avatarRegistroBase64);
+    });
+
+    formRecuperar.addEventListener("submit", (e) => {
+      e.preventDefault();
+      mostrarEstado(`Solicitud de recuperación registrada para: ${recCorreo.value.trim()}`);
+    });
+
+    formPerfil.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sesionActual = obtenerSesionActual() || {};
+      const nuevoNombre = perfilUsuarioInput.value.trim() || sesionActual.usuario || "Usuario";
+      const nuevoCorreo = perfilCorreoInput.value.trim();
+      const nuevaBio = perfilBioInput.value.trim();
+
+      const actualizada = {
+        ...sesionActual,
+        usuario: nuevoNombre,
+        correo: nuevoCorreo,
+        bio: nuevaBio,
+        avatar: avatarPerfilBase64,
+        logueado: true,
+        fecha: Date.now()
+      };
+
+      guardarSesion(actualizada);
+      cargarDatosEnVistaPerfil(actualizada);
+      mostrarEstado("Perfil actualizado correctamente.");
+    });
+
+    document.getElementById("btn-perfil-salir").addEventListener("click", () => {
+      localStorage.removeItem(CLAVE_SESION);
+      cambiarVista("login");
+      mostrarEstado("Sesión cerrada.");
+    });
+
+    // Si ya hay sesión activa, abrir directamente el apartado del usuario
+    (function inicializarVista() {
+      const sesion = obtenerSesionActual();
+      const params = new URLSearchParams(window.location.search);
+      if (sesion && sesion.usuario && params.get("vista") !== "login") {
+        cargarDatosEnVistaPerfil(sesion);
+        cambiarVista("perfil");
+      } else {
+        cambiarVista("login");
+      }
+    })();
+  </script>
+</body>
+</html>

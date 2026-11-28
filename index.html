@@ -102,50 +102,54 @@
     </div>
   </div>
 
-<header class="header">
-  <div class="ticker-carousel">
-    <div class="ticker-track">
-      <span>Bienvenido a VID - Plataforma de videos</span>
-      <span>Explora, busca y comparte contenido al instante</span>
-      <span>Bienvenido a VID - Plataforma de videos</span>
-      <span>Explora, busca y comparte contenido al instante</span>
-    </div>
-  </div>
-
-  <div class="container header-inner">
-    <div class="brand">
-      <img class="brand-logo-img" width="100px" src="/favicon.png" alt="Logo VID" />
-      <h1>Melo<span>.GOGO</span></h1>
-    </div>
-
-    <div class="header-controls">
-      <div class="search-box">
-        <input type="search" id="search-input" placeholder="Buscar videos..." />
-      </div>
-
-      <div class="menu-wrapper">
-        <button
-          type="button"
-          class="hamburger-btn"
-          id="hamburger-btn"
-          aria-label="Abrir menú"
-          aria-expanded="false"
-          aria-controls="hamburger-menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        <nav class="hamburger-menu is-hidden" id="hamburger-menu" aria-label="Menú principal">
-          <a href="#acerca-de-la-page" class="hamburger-item" id="menu-about">Acerca de la page</a>
-          <a href="#" class="hamburger-item" id="menu-gana-vid">Gana con VID</a>
-          <a href="#" class="hamburger-item" id="menu-ver-mas">Ver más</a>
-        </nav>
+  <header class="header">
+    <div class="ticker-carousel">
+      <div class="ticker-track">
+        <span>Bienvenido a VID - Plataforma de videos</span>
+        <span>Explora, busca y comparte contenido al instante</span>
+        <span>Bienvenido a VID - Plataforma de videos</span>
+        <span>Explora, busca y comparte contenido al instante</span>
       </div>
     </div>
-  </div>
-</header>
+
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo-img" width="100px" src="/favicon.png" alt="Logo VID" />
+        <h1>Melo<span>.GOGO</span></h1>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-box">
+          <input type="search" id="search-input" placeholder="Buscar videos..." />
+        </div>
+
+        <!-- Apartado rápido de usuario / botón Entrar -->
+        <div id="user-header-box" class="user-header-box"></div>
+
+        <div class="menu-wrapper">
+          <button
+            type="button"
+            class="hamburger-btn"
+            id="hamburger-btn"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="hamburger-menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <nav class="hamburger-menu is-hidden" id="hamburger-menu" aria-label="Menú principal">
+            <a href="login.html" class="hamburger-item" id="menu-about">Crea cuenta</a>
+            <a href="#" class="hamburger-item" id="menu-gana-vid">Gana videos</a>
+            <a href="#" class="hamburger-item" id="menu-ver-mas">Ver más</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
   <main class="container">
     <!-- ÚNICO ESPACIO DE ANUNCIO (Responsive Móvil y Desktop) -->
     <aside class="ad-slot" aria-label="Espacio de anuncio">
@@ -154,7 +158,6 @@
         <span>ESPACIO GOGO</span>
       </div>
       <div id="espacio-anuncio" class="ad-content">
-        <!-- Pega aquí tu código/script/banner de anuncio -->
         <div class="ad-placeholder">
           <a href="https://beta.publishers.adsterra.com/referral/Nc5fJd7PLj" rel="nofollow">
             <img alt="banner" width="150" src="https://landings-cdn.adsterratech.com/referralBanners/png/120%20x%2060%20px.png" />
@@ -178,555 +181,662 @@
   </footer>
 
   <script>
-    const NOMBRE_PARAMETRO = "melo";
-    const MIN_VISTAS = 120;
-    const MAX_VISTAS = 999;
-    const LARGO_TITULO_HEX = 32;
-    const CAMBIAR_AL_SUBIR_VIDEO = true;
+    (function () {
+      const NOMBRE_PARAMETRO = "melo";
+      const MIN_VISTAS = 120;
+      const MAX_VISTAS = 999;
+      const LARGO_TITULO_HEX = 32;
+      const CAMBIAR_AL_SUBIR_VIDEO = true;
 
-    const STORAGE_KEY_VISTAS = "melogogo_vistas_random_under1k_v1";
-    const STORAGE_KEY_TITULOS = "melogogo_titulos_hex_v1";
-    const STORAGE_KEY_CANTIDAD = "melogogo_cantidad_videos_v1";
+      const STORAGE_KEY_VISTAS = "melogogo_vistas_random_under1k_v1";
+      const STORAGE_KEY_TITULOS = "melogogo_titulos_hex_v1";
+      const STORAGE_KEY_CANTIDAD = "melogogo_cantidad_videos_v1";
+      const CLAVE_SESION = "melogogo_sesion_activa_v1";
 
-    const grid = document.getElementById('grid-videos');
-    const buscador = document.getElementById('search-input');
-    const contador = document.getElementById('contador');
+      const grid = document.getElementById('grid-videos');
+      const buscador = document.getElementById('search-input');
+      const contador = document.getElementById('contador');
 
-    // Elementos de la pantalla 100% x 100% fixed
-    const splash = document.getElementById('splash-ultimo-video');
-    const splashId = document.getElementById('splash-id');
-    const splashVistas = document.getElementById('splash-vistas');
-    const splashImg = document.getElementById('splash-img');
-    const splashTitulo = document.getElementById('splash-titulo');
-    const splashTimer = document.getElementById('splash-timer');
-    const splashCompartir = document.getElementById('splash-compartir');
-    const splashCopiar = document.getElementById('splash-copiar');
-    const splashCancelar = document.getElementById('splash-cancelar');
+      // Elementos de la pantalla 100% x 100% fixed
+      const splash = document.getElementById('splash-ultimo-video');
+      const splashId = document.getElementById('splash-id');
+      const splashVistas = document.getElementById('splash-vistas');
+      const splashImg = document.getElementById('splash-img');
+      const splashTitulo = document.getElementById('splash-titulo');
+      const splashTimer = document.getElementById('splash-timer');
+      const splashCompartir = document.getElementById('splash-compartir');
+      const splashCopiar = document.getElementById('splash-copiar');
+      const splashCancelar = document.getElementById('splash-cancelar');
 
-    // Elementos del espaciado flotante para compartir en redes
-    const modalCompartir = document.getElementById('modal-compartir-flotante');
-    const cerrarCompartir = document.getElementById('cerrar-compartir-flotante');
-    const sharePreviewImg = document.getElementById('share-preview-img');
-    const shareModalTitulo = document.getElementById('share-modal-titulo');
-    const shareModalVistas = document.getElementById('share-modal-vistas');
-    const shareLinkInput = document.getElementById('share-link-input');
-    const shareCopiarInput = document.getElementById('share-copiar-input');
-    const shareWhatsapp = document.getElementById('share-whatsapp');
-    const shareTelegram = document.getElementById('share-telegram');
-    const shareFacebook = document.getElementById('share-facebook');
-    const shareX = document.getElementById('share-x');
-    const shareNativoBtn = document.getElementById('share-nativo-btn');
-    const shareContinuarBtn = document.getElementById('share-continuar-btn');
+      // Elementos del espaciado flotante para compartir en redes
+      const modalCompartir = document.getElementById('modal-compartir-flotante');
+      const cerrarCompartir = document.getElementById('cerrar-compartir-flotante');
+      const sharePreviewImg = document.getElementById('share-preview-img');
+      const shareModalTitulo = document.getElementById('share-modal-titulo');
+      const shareModalVistas = document.getElementById('share-modal-vistas');
+      const shareLinkInput = document.getElementById('share-link-input');
+      const shareCopiarInput = document.getElementById('share-copiar-input');
+      const shareWhatsapp = document.getElementById('share-whatsapp');
+      const shareTelegram = document.getElementById('share-telegram');
+      const shareFacebook = document.getElementById('share-facebook');
+      const shareX = document.getElementById('share-x');
+      const shareNativoBtn = document.getElementById('share-nativo-btn');
+      const shareContinuarBtn = document.getElementById('share-continuar-btn');
 
-    let listaVideos = [];
-    let vistasPorVideo = {};
-    let titulosAleatoriosPorVideo = {};
-    let intervaloRedireccion = null;
-    let segundosRestantesActual = 0;
-    let destinoActual = '#';
-    let linkCompartibleActual = '';
-    let tituloCompartibleActual = '';
-    let imgCompartibleActual = '';
-    let vistasCompartibleActual = 0;
-    let reanudarSplashAlCerrar = false;
+      let listaVideos = [];
+      let vistasPorVideo = {};
+      let titulosAleatoriosPorVideo = {};
+      let intervaloRedireccion = null;
+      let segundosRestantesActual = 0;
+      let destinoActual = '#';
+      let linkCompartibleActual = '';
+      let tituloCompartibleActual = '';
+      let imgCompartibleActual = '';
+      let vistasCompartibleActual = 0;
+      let reanudarSplashAlCerrar = false;
 
-    function obtenerDestinoVideo(video) {
-      return video.url || video.link || '#';
-    }
-
-    function obtenerNombreEnJson(video, indiceReal) {
-      const nombreBruto = video.link_name || video.nombre || video.slug;
-      if (nombreBruto && String(nombreBruto).trim() !== '') {
-        return String(nombreBruto).trim();
+      function obtenerDestinoVideo(video) {
+        return video.url || video.link || '#';
       }
-      return `video_${indiceReal + 1}`;
-    }
 
-    function obtenerClaveVideo(video, indiceReal) {
-      return `${indiceReal + 1}_${obtenerNombreEnJson(video, indiceReal).replace(/[^a-zA-Z0-9_-]/g, '_')}`;
-    }
-
-    function generarNumeroAleatorioVistas() {
-      return Math.floor(Math.random() * (MAX_VISTAS - MIN_VISTAS + 1)) + MIN_VISTAS;
-    }
-
-    function generarCodigoHexAleatorio(longitud = LARGO_TITULO_HEX) {
-      const chars = "0123456789abcdef";
-      let codigo = "";
-      for (let i = 0; i < longitud; i++) {
-        codigo += chars[Math.floor(Math.random() * chars.length)];
-      }
-      return codigo;
-    }
-
-    function detectarCambioCantidadVideos(totalActual) {
-      let cantidadAnterior = null;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_CANTIDAD);
-        if (raw !== null) {
-          cantidadAnterior = parseInt(raw, 10);
+      function obtenerNombreEnJson(video, indiceReal) {
+        const nombreBruto = video.link_name || video.nombre || video.slug;
+        if (nombreBruto && String(nombreBruto).trim() !== '') {
+          return String(nombreBruto).trim();
         }
-        localStorage.setItem(STORAGE_KEY_CANTIDAD, String(totalActual));
-      } catch (e) {
-        return false;
+        return `video_${indiceReal + 1}`;
       }
 
-      if (!CAMBIAR_AL_SUBIR_VIDEO) return false;
-      return cantidadAnterior !== null && !Number.isNaN(cantidadAnterior) && cantidadAnterior !== totalActual;
-    }
+      function obtenerClaveVideo(video, indiceReal) {
+        return `${indiceReal + 1}_${obtenerNombreEnJson(video, indiceReal).replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+      }
 
-    function prepararVistasYTitulosAleatorios(videos) {
-      const huboCambioCantidad = detectarCambioCantidadVideos(videos.length);
+      function generarNumeroAleatorioVistas() {
+        return Math.floor(Math.random() * (MAX_VISTAS - MIN_VISTAS + 1)) + MIN_VISTAS;
+      }
 
-      let vistasGuardadas = {};
-      let titulosGuardados = {};
+      function generarCodigoHexAleatorio(longitud = LARGO_TITULO_HEX) {
+        const chars = "0123456789abcdef";
+        let codigo = "";
+        for (let i = 0; i < longitud; i++) {
+          codigo += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return codigo;
+      }
 
-      if (!huboCambioCantidad) {
+      function detectarCambioCantidadVideos(totalActual) {
+        let cantidadAnterior = null;
         try {
-          vistasGuardadas = JSON.parse(localStorage.getItem(STORAGE_KEY_VISTAS) || '{}');
-          titulosGuardados = JSON.parse(localStorage.getItem(STORAGE_KEY_TITULOS) || '{}');
+          const raw = localStorage.getItem(STORAGE_KEY_CANTIDAD);
+          if (raw !== null) {
+            cantidadAnterior = parseInt(raw, 10);
+          }
+          localStorage.setItem(STORAGE_KEY_CANTIDAD, String(totalActual));
         } catch (e) {
-          vistasGuardadas = {};
-          titulosGuardados = {};
+          return false;
         }
+
+        if (!CAMBIAR_AL_SUBIR_VIDEO) return false;
+        return cantidadAnterior !== null && !Number.isNaN(cantidadAnterior) && cantidadAnterior !== totalActual;
       }
 
-      const nuevasVistas = {};
-      const nuevosTitulos = {};
+      function prepararVistasYTitulosAleatorios(videos) {
+        const huboCambioCantidad = detectarCambioCantidadVideos(videos.length);
 
-      videos.forEach((video, idx) => {
-        const clave = obtenerClaveVideo(video, idx);
+        let vistasGuardadas = {};
+        let titulosGuardados = {};
 
-        const vistaPrevia = typeof vistasGuardadas[clave] === 'number'
-          ? Math.min(vistasGuardadas[clave], MAX_VISTAS)
-          : generarNumeroAleatorioVistas();
-        nuevasVistas[clave] = vistaPrevia;
-
-        nuevosTitulos[clave] = (typeof titulosGuardados[clave] === 'string' && titulosGuardados[clave].trim() !== '')
-          ? titulosGuardados[clave]
-          : generarCodigoHexAleatorio(LARGO_TITULO_HEX);
-      });
-
-      try {
-        localStorage.setItem(STORAGE_KEY_VISTAS, JSON.stringify(nuevasVistas));
-        localStorage.setItem(STORAGE_KEY_TITULOS, JSON.stringify(nuevosTitulos));
-      } catch (e) {
-        // Ignorar si localStorage no está disponible
-      }
-
-      vistasPorVideo = nuevasVistas;
-      titulosAleatoriosPorVideo = nuevosTitulos;
-    }
-
-    function obtenerTituloMostrado(video, indiceReal) {
-      const clave = obtenerClaveVideo(video, indiceReal);
-      return titulosAleatoriosPorVideo[clave] || generarCodigoHexAleatorio(LARGO_TITULO_HEX);
-    }
-
-    function obtenerLinkCompartible(video, indiceReal) {
-      const baseUrl = `${window.location.origin}${window.location.pathname}`;
-      const nombreLink = obtenerNombreEnJson(video, indiceReal);
-      return `${baseUrl}?${NOMBRE_PARAMETRO}=${encodeURIComponent(nombreLink)}`;
-    }
-
-    function resolverUrlImagenAbsoluta(imgRuta) {
-      if (!imgRuta) return '';
-      try {
-        return new URL(imgRuta, window.location.href).href;
-      } catch (e) {
-        return imgRuta;
-      }
-    }
-
-    function sincronizarMetaDatosVideo(titulo, imgUrl, vistas, link) {
-      const imgAbsoluta = resolverUrlImagenAbsoluta(imgUrl);
-      document.title = `${titulo} | MeloGOGO`;
-
-      const ogTitle = document.getElementById('og-title');
-      const ogDesc = document.getElementById('og-description');
-      const ogImage = document.getElementById('og-image');
-      const twTitle = document.getElementById('tw-title');
-      const twImage = document.getElementById('tw-image');
-
-      if (ogTitle) ogTitle.setAttribute('content', `${titulo} - MeloGOGO`);
-      if (ogDesc) ogDesc.setAttribute('content', `${vistas} VISTAS | ${link}`);
-      if (ogImage) ogImage.setAttribute('content', imgAbsoluta);
-      if (twTitle) twTitle.setAttribute('content', `${titulo} - MeloGOGO`);
-      if (twImage) twImage.setAttribute('content', imgAbsoluta);
-    }
-
-    function buscarIndicePorParametro(valorParam, videos) {
-      if (!valorParam) return null;
-
-      const indicePorNombre = videos.findIndex((video, idx) => {
-        const nombreVideo = obtenerNombreEnJson(video, idx).toLowerCase();
-        return nombreVideo === valorParam.toLowerCase();
-      });
-      if (indicePorNombre !== -1) return indicePorNombre;
-
-      const numero = parseInt(valorParam, 10);
-      if (!Number.isNaN(numero) && numero >= 1 && numero <= videos.length) {
-        return numero - 1;
-      }
-
-      return null;
-    }
-
-    async function copiarAlPortapapeles(texto, boton) {
-      const textoOriginal = boton.textContent;
-      try {
-        await navigator.clipboard.writeText(texto);
-      } catch (e) {
-        const aux = document.createElement('textarea');
-        aux.value = texto;
-        document.body.appendChild(aux);
-        aux.select();
-        document.execCommand('copy');
-        document.body.removeChild(aux);
-      }
-      boton.textContent = '¡COPIADO!';
-      setTimeout(() => {
-        boton.textContent = textoOriginal;
-      }, 1000);
-    }
-
-    function tiempoSegundosReducido() {
-      const base = Math.floor(Math.random() * (60 - 2 + 1)) + 2;
-      return Math.max(1, Math.round(base * 0.2));
-    }
-
-    function iniciarContadorSplash() {
-      clearInterval(intervaloRedireccion);
-      if (segundosRestantesActual > 0) {
-        splashTimer.textContent = `REDIRIGIENDO EN ${segundosRestantesActual}s`;
-      }
-      intervaloRedireccion = setInterval(() => {
-        segundosRestantesActual -= 1;
-        if (segundosRestantesActual > 0) {
-          splashTimer.textContent = `REDIRIGIENDO EN ${segundosRestantesActual}s`;
-        } else {
-          clearInterval(intervaloRedireccion);
-          if (destinoActual && destinoActual !== '#') {
-            window.location.href = destinoActual;
+        if (!huboCambioCantidad) {
+          try {
+            vistasGuardadas = JSON.parse(localStorage.getItem(STORAGE_KEY_VISTAS) || '{}');
+            titulosGuardados = JSON.parse(localStorage.getItem(STORAGE_KEY_TITULOS) || '{}');
+          } catch (e) {
+            vistasGuardadas = {};
+            titulosGuardados = {};
           }
         }
-      }, 500);
-    }
 
-    function configurarEnlacesRedes(titulo, imgUrl, vistas, link) {
-      const imgAbsoluta = resolverUrlImagenAbsoluta(imgUrl);
-      const mensaje = `${titulo} (${vistas} VISTAS)\n${imgAbsoluta ? `IMG: ${imgAbsoluta}\n` : ''}${link}`;
-      const textoEncoded = encodeURIComponent(`${titulo} (${vistas} VISTAS) - MeloGOGO`);
-      const linkEncoded = encodeURIComponent(link);
+        const nuevasVistas = {};
+        const nuevosTitulos = {};
 
-      shareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
-      shareTelegram.href = `https://t.me/share/url?url=${linkEncoded}&text=${encodeURIComponent(`${titulo} (${vistas} VISTAS)`)}`;
-      shareFacebook.href = `https://www.facebook.com/sharer/sharer.php?u=${linkEncoded}`;
-      shareX.href = `https://twitter.com/intent/tweet?text=${textoEncoded}&url=${linkEncoded}`;
-    }
+        videos.forEach((video, idx) => {
+          const clave = obtenerClaveVideo(video, idx);
 
-    async function abrirEspaciadoCompartir(datos, desdeSplash = false) {
-      tituloCompartibleActual = datos.titulo;
-      imgCompartibleActual = datos.img;
-      vistasCompartibleActual = datos.vistas;
-      linkCompartibleActual = datos.link;
+          const vistaPrevia = typeof vistasGuardadas[clave] === 'number'
+            ? Math.min(vistasGuardadas[clave], MAX_VISTAS)
+            : generarNumeroAleatorioVistas();
+          nuevasVistas[clave] = vistaPrevia;
 
-      sharePreviewImg.src = datos.img || '';
-      sharePreviewImg.alt = datos.titulo;
-      shareModalTitulo.textContent = datos.titulo;
-      shareModalVistas.textContent = `${datos.vistas} VISTAS`;
-      shareLinkInput.value = datos.link;
+          nuevosTitulos[clave] = (typeof titulosGuardados[clave] === 'string' && titulosGuardados[clave].trim() !== '')
+            ? titulosGuardados[clave]
+            : generarCodigoHexAleatorio(LARGO_TITULO_HEX);
+        });
 
-      sincronizarMetaDatosVideo(datos.titulo, datos.img, datos.vistas, datos.link);
-      configurarEnlacesRedes(datos.titulo, datos.img, datos.vistas, datos.link);
+        try {
+          localStorage.setItem(STORAGE_KEY_VISTAS, JSON.stringify(nuevasVistas));
+          localStorage.setItem(STORAGE_KEY_TITULOS, JSON.stringify(nuevosTitulos));
+        } catch (e) {
+          // Ignorar si localStorage no está disponible
+        }
 
-      if (desdeSplash && !splash.classList.contains('is-hidden')) {
-        clearInterval(intervaloRedireccion);
-        reanudarSplashAlCerrar = true;
-        splashTimer.textContent = `PAUSADO (${segundosRestantesActual}s)`;
-      } else {
-        reanudarSplashAlCerrar = false;
+        vistasPorVideo = nuevasVistas;
+        titulosAleatoriosPorVideo = nuevosTitulos;
       }
 
-      modalCompartir.classList.remove('is-hidden');
+      function obtenerTituloMostrado(video, indiceReal) {
+        const clave = obtenerClaveVideo(video, indiceReal);
+        return titulosAleatoriosPorVideo[clave] || generarCodigoHexAleatorio(LARGO_TITULO_HEX);
+      }
 
-      if (navigator.share) {
+      function obtenerLinkCompartible(video, indiceReal) {
+        const baseUrl = `${window.location.origin}${window.location.pathname}`;
+        const nombreLink = obtenerNombreEnJson(video, indiceReal);
+        return `${baseUrl}?${NOMBRE_PARAMETRO}=${encodeURIComponent(nombreLink)}`;
+      }
+
+      function resolverUrlImagenAbsoluta(imgRuta) {
+        if (!imgRuta) return '';
         try {
-          await navigator.share({
-            title: tituloCompartibleActual || 'MeloGOGO',
-            text: `${tituloCompartibleActual} (${vistasCompartibleActual} VISTAS) - MeloGOGO`,
-            url: linkCompartibleActual
-          });
-        } catch (err) {
-          // Si el usuario cierra el menú nativo, queda abierto el flotante con los botones de redes
+          return new URL(imgRuta, window.location.href).href;
+        } catch (e) {
+          return imgRuta;
         }
       }
-    }
 
-    function cerrarEspaciadoCompartir() {
-      modalCompartir.classList.add('is-hidden');
-      if (reanudarSplashAlCerrar && !splash.classList.contains('is-hidden')) {
-        reanudarSplashAlCerrar = false;
+      function sincronizarMetaDatosVideo(titulo, imgUrl, vistas, link) {
+        const imgAbsoluta = resolverUrlImagenAbsoluta(imgUrl);
+        document.title = `${titulo} | MeloGOGO`;
+
+        const ogTitle = document.getElementById('og-title');
+        const ogDesc = document.getElementById('og-description');
+        const ogImage = document.getElementById('og-image');
+        const twTitle = document.getElementById('tw-title');
+        const twImage = document.getElementById('tw-image');
+
+        if (ogTitle) ogTitle.setAttribute('content', `${titulo} - MeloGOGO`);
+        if (ogDesc) ogDesc.setAttribute('content', `${vistas} VISTAS | ${link}`);
+        if (ogImage) ogImage.setAttribute('content', imgAbsoluta);
+        if (twTitle) twTitle.setAttribute('content', `${titulo} - MeloGOGO`);
+        if (twImage) twImage.setAttribute('content', imgAbsoluta);
+      }
+
+      function buscarIndicePorParametro(valorParam, videos) {
+        if (!valorParam) return null;
+
+        const indicePorNombre = videos.findIndex((video, idx) => {
+          const nombreVideo = obtenerNombreEnJson(video, idx).toLowerCase();
+          return nombreVideo === valorParam.toLowerCase();
+        });
+        if (indicePorNombre !== -1) return indicePorNombre;
+
+        const numero = parseInt(valorParam, 10);
+        if (!Number.isNaN(numero) && numero >= 1 && numero <= videos.length) {
+          return numero - 1;
+        }
+
+        return null;
+      }
+
+      async function copiarAlPortapapeles(texto, boton) {
+        const textoOriginal = boton.textContent;
+        try {
+          await navigator.clipboard.writeText(texto);
+        } catch (e) {
+          const aux = document.createElement('textarea');
+          aux.value = texto;
+          document.body.appendChild(aux);
+          aux.select();
+          document.execCommand('copy');
+          document.body.removeChild(aux);
+        }
+        boton.textContent = '¡COPIADO!';
+        setTimeout(() => {
+          boton.textContent = textoOriginal;
+        }, 1000);
+      }
+
+      function tiempoSegundosReducido() {
+        const base = Math.floor(Math.random() * (60 - 2 + 1)) + 2;
+        return Math.max(1, Math.round(base * 0.2));
+      }
+
+      function iniciarContadorSplash() {
+        clearInterval(intervaloRedireccion);
+        if (segundosRestantesActual > 0) {
+          splashTimer.textContent = `REDIRIGIENDO EN ${segundosRestantesActual}s`;
+        }
+        intervaloRedireccion = setInterval(() => {
+          segundosRestantesActual -= 1;
+          if (segundosRestantesActual > 0) {
+            splashTimer.textContent = `REDIRIGIENDO EN ${segundosRestantesActual}s`;
+          } else {
+            clearInterval(intervaloRedireccion);
+            if (destinoActual && destinoActual !== '#') {
+              window.location.href = destinoActual;
+            }
+          }
+        }, 500);
+      }
+
+      function configurarEnlacesRedes(titulo, imgUrl, vistas, link) {
+        const imgAbsoluta = resolverUrlImagenAbsoluta(imgUrl);
+        const mensaje = `${titulo} (${vistas} VISTAS)\n${imgAbsoluta ? `IMG: ${imgAbsoluta}\n` : ''}${link}`;
+        const textoEncoded = encodeURIComponent(`${titulo} (${vistas} VISTAS) - MeloGOGO`);
+        const linkEncoded = encodeURIComponent(link);
+
+        shareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+        shareTelegram.href = `https://t.me/share/url?url=${linkEncoded}&text=${encodeURIComponent(`${titulo} (${vistas} VISTAS)`)}`;
+        shareFacebook.href = `https://www.facebook.com/sharer/sharer.php?u=${linkEncoded}`;
+        shareX.href = `https://twitter.com/intent/tweet?text=${textoEncoded}&url=${linkEncoded}`;
+      }
+
+      async function abrirEspaciadoCompartir(datos, desdeSplash = false) {
+        tituloCompartibleActual = datos.titulo;
+        imgCompartibleActual = datos.img;
+        vistasCompartibleActual = datos.vistas;
+        linkCompartibleActual = datos.link;
+
+        sharePreviewImg.src = datos.img || '';
+        sharePreviewImg.alt = datos.titulo;
+        shareModalTitulo.textContent = datos.titulo;
+        shareModalVistas.textContent = `${datos.vistas} VISTAS`;
+        shareLinkInput.value = datos.link;
+
+        sincronizarMetaDatosVideo(datos.titulo, datos.img, datos.vistas, datos.link);
+        configurarEnlacesRedes(datos.titulo, datos.img, datos.vistas, datos.link);
+
+        if (desdeSplash && !splash.classList.contains('is-hidden')) {
+          clearInterval(intervaloRedireccion);
+          reanudarSplashAlCerrar = true;
+          splashTimer.textContent = `PAUSADO (${segundosRestantesActual}s)`;
+        } else {
+          reanudarSplashAlCerrar = false;
+        }
+
+        modalCompartir.classList.remove('is-hidden');
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: tituloCompartibleActual || 'MeloGOGO',
+              text: `${tituloCompartibleActual} (${vistasCompartibleActual} VISTAS) - MeloGOGO`,
+              url: linkCompartibleActual
+            });
+          } catch (err) {
+            // Ignorar si el usuario cancela
+          }
+        }
+      }
+
+      function cerrarEspaciadoCompartir() {
+        modalCompartir.classList.add('is-hidden');
+        if (reanudarSplashAlCerrar && !splash.classList.contains('is-hidden')) {
+          reanudarSplashAlCerrar = false;
+          iniciarContadorSplash();
+        }
+      }
+
+      function iniciarPantallaVideo(videos, indiceForzado = null) {
+        if (!videos || videos.length === 0) return;
+
+        let indiceElegido;
+        let esForzado = false;
+
+        if (
+          indiceForzado !== null &&
+          !Number.isNaN(indiceForzado) &&
+          indiceForzado >= 0 &&
+          indiceForzado < videos.length
+        ) {
+          indiceElegido = indiceForzado;
+          esForzado = true;
+        } else {
+          indiceElegido = Math.floor(Math.random() * videos.length);
+        }
+
+        const videoElegido = videos[indiceElegido];
+        const numeroId = indiceElegido + 1;
+        const nombreLink = obtenerNombreEnJson(videoElegido, indiceElegido);
+        const claveVideo = obtenerClaveVideo(videoElegido, indiceElegido);
+        const vistasVideo = vistasPorVideo[claveVideo] ?? generarNumeroAleatorioVistas();
+        const tituloAleatorio = obtenerTituloMostrado(videoElegido, indiceElegido);
+
+        destinoActual = obtenerDestinoVideo(videoElegido);
+        linkCompartibleActual = obtenerLinkCompartible(videoElegido, indiceElegido);
+        tituloCompartibleActual = tituloAleatorio;
+        imgCompartibleActual = videoElegido.img || '';
+        vistasCompartibleActual = vistasVideo;
+        segundosRestantesActual = tiempoSegundosReducido();
+
+        sincronizarMetaDatosVideo(tituloAleatorio, videoElegido.img || '', vistasVideo, linkCompartibleActual);
+
+        splashId.textContent = esForzado
+          ? `VIDEO #${numeroId} (${nombreLink}) DE ${videos.length}`
+          : `VIDEO ALEATORIO #${numeroId} (${nombreLink}) DE ${videos.length}`;
+
+        splashVistas.textContent = `${vistasVideo} VISTAS`;
+        splashImg.src = videoElegido.img;
+        splashImg.alt = tituloAleatorio;
+        splashTitulo.textContent = tituloAleatorio;
+        splashTimer.textContent = `REDIRIGIENDO EN ${segundosRestantesActual}s`;
+        splash.classList.remove('is-hidden');
+
         iniciarContadorSplash();
       }
-    }
 
-    function iniciarPantallaVideo(videos, indiceForzado = null) {
-      if (!videos || videos.length === 0) return;
+      splashCompartir.addEventListener('click', () => {
+        abrirEspaciadoCompartir({
+          titulo: tituloCompartibleActual,
+          img: imgCompartibleActual,
+          vistas: vistasCompartibleActual,
+          link: linkCompartibleActual
+        }, true);
+      });
 
-      let indiceElegido;
-      let esForzado = false;
+      splashCopiar.addEventListener('click', () => {
+        copiarAlPortapapeles(linkCompartibleActual, splashCopiar);
+      });
 
-      if (
-        indiceForzado !== null &&
-        !Number.isNaN(indiceForzado) &&
-        indiceForzado >= 0 &&
-        indiceForzado < videos.length
-      ) {
-        indiceElegido = indiceForzado;
-        esForzado = true;
-      } else {
-        indiceElegido = Math.floor(Math.random() * videos.length);
-      }
+      splashCancelar.addEventListener('click', () => {
+        clearInterval(intervaloRedireccion);
+        reanudarSplashAlCerrar = false;
+        splash.classList.add('is-hidden');
+      });
 
-      const videoElegido = videos[indiceElegido];
-      const numeroId = indiceElegido + 1;
-      const nombreLink = obtenerNombreEnJson(videoElegido, indiceElegido);
-      const claveVideo = obtenerClaveVideo(videoElegido, indiceElegido);
-      const vistasVideo = vistasPorVideo[claveVideo] ?? generarNumeroAleatorioVistas();
-      const tituloAleatorio = obtenerTituloMostrado(videoElegido, indiceElegido);
+      cerrarCompartir.addEventListener('click', cerrarEspaciadoCompartir);
+      shareContinuarBtn.addEventListener('click', cerrarEspaciadoCompartir);
 
-      destinoActual = obtenerDestinoVideo(videoElegido);
-      linkCompartibleActual = obtenerLinkCompartible(videoElegido, indiceElegido);
-      tituloCompartibleActual = tituloAleatorio;
-      imgCompartibleActual = videoElegido.img || '';
-      vistasCompartibleActual = vistasVideo;
-      segundosRestantesActual = tiempoSegundosReducido();
-
-      sincronizarMetaDatosVideo(tituloAleatorio, videoElegido.img || '', vistasVideo, linkCompartibleActual);
-
-      splashId.textContent = esForzado
-        ? `VIDEO #${numeroId} (${nombreLink}) DE ${videos.length}`
-        : `VIDEO ALEATORIO #${numeroId} (${nombreLink}) DE ${videos.length}`;
-
-      splashVistas.textContent = `${vistasVideo} VISTAS`;
-      splashImg.src = videoElegido.img;
-      splashImg.alt = tituloAleatorio;
-      splashTitulo.textContent = tituloAleatorio;
-      splashTimer.textContent = `REDIRIGIENDO EN ${segundosRestantesActual}s`;
-      splash.classList.remove('is-hidden');
-
-      iniciarContadorSplash();
-    }
-
-    splashCompartir.addEventListener('click', () => {
-      abrirEspaciadoCompartir({
-        titulo: tituloCompartibleActual,
-        img: imgCompartibleActual,
-        vistas: vistasCompartibleActual,
-        link: linkCompartibleActual
-      }, true);
-    });
-
-    splashCopiar.addEventListener('click', () => {
-      copiarAlPortapapeles(linkCompartibleActual, splashCopiar);
-    });
-
-    splashCancelar.addEventListener('click', () => {
-      clearInterval(intervaloRedireccion);
-      reanudarSplashAlCerrar = false;
-      splash.classList.add('is-hidden');
-    });
-
-    cerrarCompartir.addEventListener('click', cerrarEspaciadoCompartir);
-    shareContinuarBtn.addEventListener('click', cerrarEspaciadoCompartir);
-
-    modalCompartir.addEventListener('click', (e) => {
-      if (e.target === modalCompartir) {
-        cerrarEspaciadoCompartir();
-      }
-    });
-
-    shareCopiarInput.addEventListener('click', () => {
-      copiarAlPortapapeles(linkCompartibleActual, shareCopiarInput);
-    });
-
-    shareNativoBtn.addEventListener('click', async () => {
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: tituloCompartibleActual || 'MeloGOGO',
-            text: `${tituloCompartibleActual} (${vistasCompartibleActual} VISTAS) - MeloGOGO`,
-            url: linkCompartibleActual
-          });
-        } catch (err) {
-          // Ignorar si cancela
+      modalCompartir.addEventListener('click', (e) => {
+        if (e.target === modalCompartir) {
+          cerrarEspaciadoCompartir();
         }
-      } else {
-        copiarAlPortapapeles(linkCompartibleActual, shareNativoBtn);
+      });
+
+      shareCopiarInput.addEventListener('click', () => {
+        copiarAlPortapapeles(linkCompartibleActual, shareCopiarInput);
+      });
+
+      shareNativoBtn.addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: tituloCompartibleActual || 'MeloGOGO',
+              text: `${tituloCompartibleActual} (${vistasCompartibleActual} VISTAS) - MeloGOGO`,
+              url: linkCompartibleActual
+            });
+          } catch (err) {
+            // Ignorar si cancela
+          }
+        } else {
+          copiarAlPortapapeles(linkCompartibleActual, shareNativoBtn);
+        }
+      });
+
+      async function cargarVideos() {
+        try {
+          const respuesta = await fetch('vid.json', { cache: 'no-store' });
+          listaVideos = await respuesta.json();
+          prepararVistasYTitulosAleatorios(listaVideos);
+          renderizarVideos(listaVideos);
+
+          const params = new URLSearchParams(window.location.search);
+          const valorParam = params.get(NOMBRE_PARAMETRO);
+          const indiceForzado = buscarIndicePorParametro(valorParam, listaVideos);
+
+          iniciarPantallaVideo(listaVideos, indiceForzado);
+        } catch (error) {
+          console.error('Error cargando vid.json:', error);
+        }
       }
-    });
 
-    async function cargarVideos() {
-      try {
-        const respuesta = await fetch('vid.json', { cache: 'no-store' });
-        listaVideos = await respuesta.json();
-        prepararVistasYTitulosAleatorios(listaVideos);
-        renderizarVideos(listaVideos);
+      function renderizarVideos(videos) {
+        grid.innerHTML = '';
+        contador.textContent = `${videos.length} VIDEOS`;
 
-        const params = new URLSearchParams(window.location.search);
-        const valorParam = params.get(NOMBRE_PARAMETRO);
-        const indiceForzado = buscarIndicePorParametro(valorParam, listaVideos);
+        videos.forEach((video) => {
+          const indiceReal = listaVideos.indexOf(video);
+          const destino = obtenerDestinoVideo(video);
+          const claveVideo = obtenerClaveVideo(video, indiceReal);
+          const vistasVideo = vistasPorVideo[claveVideo] ?? 0;
+          const tituloAleatorio = obtenerTituloMostrado(video, indiceReal);
+          const linkCompartir = obtenerLinkCompartible(video, indiceReal);
 
-        iniciarPantallaVideo(listaVideos, indiceForzado);
-      } catch (error) {
-        console.error('Error cargando vid.json:', error);
-      }
-    }
+          const card = document.createElement('div');
+          card.className = 'video-card';
 
-    function renderizarVideos(videos) {
-      grid.innerHTML = '';
-      contador.textContent = `${videos.length} VIDEOS`;
-
-      videos.forEach((video) => {
-        const indiceReal = listaVideos.indexOf(video);
-        const destino = obtenerDestinoVideo(video);
-        const claveVideo = obtenerClaveVideo(video, indiceReal);
-        const vistasVideo = vistasPorVideo[claveVideo] ?? 0;
-        const tituloAleatorio = obtenerTituloMostrado(video, indiceReal);
-        const linkCompartir = obtenerLinkCompartible(video, indiceReal);
-
-        const card = document.createElement('div');
-        card.className = 'video-card';
-
-        card.innerHTML = `
-          <a href="${destino}" target="_blank" rel="noopener noreferrer" class="card-main-link">
-            <div class="thumb-wrapper">
-              <img src="${video.img}" alt="${tituloAleatorio}" loading="lazy">
-              <span class="channel-tag">CH-${String(indiceReal + 1).padStart(2, '0')}</span>
-              <span class="channel-tag channel-views">${vistasVideo} VISTAS</span>
-              <div class="play-overlay">
-                <svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor">
-                  <polygon points="6,4 20,12 6,20"></polygon>
-                </svg>
+          card.innerHTML = `
+            <a href="${destino}" target="_blank" rel="noopener noreferrer" class="card-main-link">
+              <div class="thumb-wrapper">
+                <img src="${video.img}" alt="${tituloAleatorio}" loading="lazy">
+                <span class="channel-tag">CH-${String(indiceReal + 1).padStart(2, '0')}</span>
+                <span class="channel-tag channel-views">${vistasVideo} VISTAS</span>
+                <div class="play-overlay">
+                  <svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor">
+                    <polygon points="6,4 20,12 6,20"></polygon>
+                  </svg>
+                </div>
               </div>
+              <div class="card-info">
+                <h3>${tituloAleatorio}</h3>
+              </div>
+            </a>
+            <div class="card-footer-actions">
+              <button type="button" class="btn-90s btn-compartir-card">COMPARTIR</button>
+              <button type="button" class="btn-90s btn-copiar-card">COPIAR LINK</button>
             </div>
-            <div class="card-info">
-              <h3>${tituloAleatorio}</h3>
-            </div>
-          </a>
-          <div class="card-footer-actions">
-            <button type="button" class="btn-90s btn-compartir-card">COMPARTIR</button>
-            <button type="button" class="btn-90s btn-copiar-card">COPIAR LINK</button>
-          </div>
-        `;
+          `;
 
-        const btnCompartir = card.querySelector('.btn-compartir-card');
-        btnCompartir.addEventListener('click', (e) => {
-          e.stopPropagation();
-          abrirEspaciadoCompartir({
-            titulo: tituloAleatorio,
-            img: video.img || '',
-            vistas: vistasVideo,
-            link: linkCompartir
-          }, false);
+          const btnCompartir = card.querySelector('.btn-compartir-card');
+          btnCompartir.addEventListener('click', (e) => {
+            e.stopPropagation();
+            abrirEspaciadoCompartir({
+              titulo: tituloAleatorio,
+              img: video.img || '',
+              vistas: vistasVideo,
+              link: linkCompartir
+            }, false);
+          });
+
+          const btnCopiar = card.querySelector('.btn-copiar-card');
+          btnCopiar.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copiarAlPortapapeles(linkCompartir, btnCopiar);
+          });
+
+          grid.appendChild(card);
         });
+      }
 
-        const btnCopiar = card.querySelector('.btn-copiar-card');
-        btnCopiar.addEventListener('click', (e) => {
-          e.stopPropagation();
-          copiarAlPortapapeles(linkCompartir, btnCopiar);
+      buscador.addEventListener('input', (e) => {
+        const texto = e.target.value.toLowerCase();
+        const filtrados = listaVideos.filter((video) => {
+          const indiceReal = listaVideos.indexOf(video);
+          const tituloAleatorio = obtenerTituloMostrado(video, indiceReal).toLowerCase();
+          const tituloOriginal = (video.titulo || '').toLowerCase();
+          return tituloAleatorio.includes(texto) || tituloOriginal.includes(texto);
         });
-
-        grid.appendChild(card);
+        renderizarVideos(filtrados);
       });
-    }
 
-    buscador.addEventListener('input', (e) => {
-      const texto = e.target.value.toLowerCase();
-      const filtrados = listaVideos.filter((video) => {
-        const indiceReal = listaVideos.indexOf(video);
-        const tituloAleatorio = obtenerTituloMostrado(video, indiceReal).toLowerCase();
-        const tituloOriginal = (video.titulo || '').toLowerCase();
-        return tituloAleatorio.includes(texto) || tituloOriginal.includes(texto);
-      });
-      renderizarVideos(filtrados);
-    });
-
-    cargarVideos();
-  </script>
-
-  <script>
-    (function () {
+      // Anuncio flotante
       const cajaFlotante = document.getElementById('anuncio-flotante');
       const btnCerrarFlotante = document.getElementById('cerrar-anuncio-flotante');
-      if (!cajaFlotante) return;
+      if (cajaFlotante) {
+        const esquinas = ['corner-top-left', 'corner-bottom-right'];
+        let indiceEsquina = 0;
+        let visible = false;
 
-      const esquinas = ['corner-top-left', 'corner-bottom-right'];
-      let indiceEsquina = 0;
-      let visible = false;
-
-      function alternarCajaFlotante() {
-        if (!visible) {
-          cajaFlotante.classList.remove('corner-top-left', 'corner-bottom-right');
-          cajaFlotante.classList.add(esquinas[indiceEsquina]);
-          cajaFlotante.classList.remove('is-hidden');
-          visible = true;
-          indiceEsquina = (indiceEsquina + 1) % esquinas.length;
-        } else {
-          cajaFlotante.classList.add('is-hidden');
-          visible = false;
+        function alternarCajaFlotante() {
+          if (!visible) {
+            cajaFlotante.classList.remove('corner-top-left', 'corner-bottom-right');
+            cajaFlotante.classList.add(esquinas[indiceEsquina]);
+            cajaFlotante.classList.remove('is-hidden');
+            visible = true;
+            indiceEsquina = (indiceEsquina + 1) % esquinas.length;
+          } else {
+            cajaFlotante.classList.add('is-hidden');
+            visible = false;
+          }
         }
+
+        if (btnCerrarFlotante) {
+          btnCerrarFlotante.addEventListener('click', () => {
+            cajaFlotante.classList.add('is-hidden');
+            visible = false;
+          });
+        }
+
+        setInterval(alternarCajaFlotante, 5000);
       }
 
-      if (btnCerrarFlotante) {
-        btnCerrarFlotante.addEventListener('click', () => {
-          cajaFlotante.classList.add('is-hidden');
-          visible = false;
+      // Menú hamburguesa
+      const hamburgerBtn = document.getElementById("hamburger-btn");
+      const hamburgerMenu = document.getElementById("hamburger-menu");
+      if (hamburgerBtn && hamburgerMenu) {
+        function closeMenu() {
+          hamburgerMenu.classList.add("is-hidden");
+          hamburgerBtn.setAttribute("aria-expanded", "false");
+        }
+
+        hamburgerBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isOpen = !hamburgerMenu.classList.contains("is-hidden");
+          if (isOpen) {
+            closeMenu();
+          } else {
+            hamburgerMenu.classList.remove("is-hidden");
+            hamburgerBtn.setAttribute("aria-expanded", "true");
+          }
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!hamburgerMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+            closeMenu();
+          }
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            closeMenu();
+          }
         });
       }
 
-      setInterval(alternarCajaFlotante, 5000);
+      // Apartado rápido de usuario en el header
+      const userHeaderBox = document.getElementById("user-header-box");
+      const menuCreaCuenta = document.getElementById("menu-about");
+
+      function escaparHtml(texto) {
+        return String(texto)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function obtenerAvatarHtml(avatarBase64, tamano = 20) {
+        if (avatarBase64) {
+          return `<img src="${avatarBase64}" alt="Avatar" style="width:${tamano}px;height:${tamano}px;border-radius:2px;object-fit:cover;border:1px solid #133783;display:block;">`;
+        }
+        return `
+          <svg viewBox="0 0 24 24" width="${tamano}" height="${tamano}" fill="#3b5998" aria-hidden="true">
+            <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+          </svg>
+        `;
+      }
+
+      function renderizarEstadoUsuario() {
+        if (!userHeaderBox) return;
+
+        let sesion = null;
+        try {
+          sesion = JSON.parse(localStorage.getItem(CLAVE_SESION) || "null");
+        } catch (e) {
+          sesion = null;
+        }
+
+        if (sesion && sesion.usuario) {
+          const nombreMostrar = escaparHtml(sesion.usuario.split("@")[0]);
+          const correoMostrar = escaparHtml(sesion.correo || "Cuenta local activa");
+          const bioMostrar = escaparHtml(sesion.bio || "Miembro de MeloGOGO");
+
+          if (menuCreaCuenta) menuCreaCuenta.classList.add("is-hidden");
+
+          userHeaderBox.innerHTML = `
+            <div style="position:relative;display:inline-block;">
+              <button type="button" id="btn-toggle-perfil" style="display:inline-flex;align-items:center;gap:6px;background:#ffffff;color:#133783;border:1px solid #133783;border-radius:2px;padding:3px 8px;font-size:11px;font-weight:bold;cursor:pointer;">
+                ${obtenerAvatarHtml(sesion.avatar, 20)}
+                <span>${nombreMostrar}</span>
+                <span style="font-size:9px;">▼</span>
+              </button>
+
+              <div id="dropdown-perfil-usuario" class="is-hidden" style="position:absolute;top:calc(100% + 6px);right:0;width:240px;background:#ffffff;border:1px solid #555555;border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,0.25);z-index:9700;overflow:hidden;">
+                <div style="background:#3b5998;color:#ffffff;padding:7px 10px;font-size:11px;font-weight:bold;border-bottom:1px solid #133783;">
+                  APARTADO DEL USUARIO
+                </div>
+                <div style="padding:10px;display:flex;flex-direction:column;gap:8px;color:#1d2129;">
+                  <div style="display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #e9ebee;">
+                    ${obtenerAvatarHtml(sesion.avatar, 42)}
+                    <div style="min-width:0;">
+                      <div style="font-weight:bold;font-size:12px;color:#133783;word-break:break-word;">${nombreMostrar}</div>
+                      <div style="font-size:11px;color:#606770;word-break:break-all;">${correoMostrar}</div>
+                    </div>
+                  </div>
+                  <div style="font-size:11px;color:#606770;background:#f6f7f9;padding:6px;border:1px solid #d8dfea;border-radius:2px;">
+                    ${bioMostrar}
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <a href="login.html" class="btn-90s" style="flex:1;text-align:center;">Editar perfil / Foto</a>
+                    <button type="button" id="btn-cerrar-sesion" class="btn-90s" style="color:#a30000;">Salir</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const btnToggle = document.getElementById("btn-toggle-perfil");
+          const dropdown = document.getElementById("dropdown-perfil-usuario");
+          const btnSalir = document.getElementById("btn-cerrar-sesion");
+
+          if (btnToggle && dropdown) {
+            btnToggle.addEventListener("click", (e) => {
+              e.stopPropagation();
+              dropdown.classList.toggle("is-hidden");
+            });
+
+            document.addEventListener("click", (e) => {
+              if (!userHeaderBox.contains(e.target)) {
+                dropdown.classList.add("is-hidden");
+              }
+            });
+          }
+
+          if (btnSalir) {
+            btnSalir.addEventListener("click", () => {
+              localStorage.removeItem(CLAVE_SESION);
+              renderizarEstadoUsuario();
+            });
+          }
+        } else {
+          if (menuCreaCuenta) menuCreaCuenta.classList.remove("is-hidden");
+
+          userHeaderBox.innerHTML = `
+            <a href="login.html" class="btn-90s" style="display:inline-flex;align-items:center;gap:5px;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+              </svg>
+              <span>Entrar</span>
+            </a>
+          `;
+        }
+      }
+
+      renderizarEstadoUsuario();
+      cargarVideos();
     })();
   </script>
 
   <script data-cfasync="false" src="https://benchform.org/1/8878fc9735509d5c00932f7349f4f90b"></script>
   <script data-cfasync="false" src="https://biomanos.org/14/af4db10ffecf6af57f9c11bd1dbef0b7"></script>
-  <script>
-  (function () {
-    const hamburgerBtn = document.getElementById("hamburger-btn");
-    const hamburgerMenu = document.getElementById("hamburger-menu");
-
-    if (!hamburgerBtn || !hamburgerMenu) return;
-
-    function closeMenu() {
-      hamburgerMenu.classList.add("is-hidden");
-      hamburgerBtn.setAttribute("aria-expanded", "false");
-    }
-
-    hamburgerBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      const isOpen = !hamburgerMenu.classList.contains("is-hidden");
-      if (isOpen) {
-        closeMenu();
-      } else {
-        hamburgerMenu.classList.remove("is-hidden");
-        hamburgerBtn.setAttribute("aria-expanded", "true");
-      }
-    });
-
-    document.addEventListener("click", function (e) {
-      if (!hamburgerMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        closeMenu();
-      }
-    });
-  })();
-</script>
 </body>
 </html>
